@@ -357,6 +357,18 @@ class XRemoteButton(XEventSesor):
         asyncio.create_task(self.clear_state())
 
 
+class XDetachedSwitch(XEventSesor):
+    channel = 0
+    params = {"localKeyPass"}
+
+    def set_state(self, params: dict):
+        params = params.get("localKeyPass", {})
+        if params.get("outlet") == self.channel:
+            key = BUTTON_STATES[params["key"]]
+            self._attr_native_value = BUTTON_STATES[params["key"]]
+            asyncio.create_task(self.clear_state())
+
+
 class XT5Action(XEventSesor):
     params = {"triggerType", "slide"}
     uid = "action"

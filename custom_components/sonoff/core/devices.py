@@ -54,6 +54,7 @@ from ..number import XPulseWidth, XSensitivity
 from ..remote import XRemote
 from ..select import XSelectStartup
 from ..sensor import (
+    XDetachedSwitch,
     XEnergySensor,
     XEnergySensorDualR3,
     XEnergySensorPOWR3,
@@ -519,6 +520,17 @@ DEVICES = {
         spec(XSensor100, param="power"),
         spec(XSensor100, param="current"),
         spec(XSensor100, param="voltage"),
+    ],
+    # MINI-2GS
+    275: [
+        Switch1,
+        Switch2,
+        Startup1,
+        Startup2,
+        LED,
+        RSSI,
+        spec(XDetachedSwitch, channel=0, uid="1"),
+        spec(XDetachedSwitch, channel=1, uid="2"),
     ],
     # zigbee_ON_OFF_SWITCH_1000
     1000: [XRemoteButton, Battery],
